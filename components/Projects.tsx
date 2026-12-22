@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, BarChart3, Plus, Sparkles } from "lucide-react";
 import { projects, type ProjectType } from "@/lib/data";
-import { Container, SectionHeading, Tag } from "./ui";
+import { Container, GithubIcon, SectionHeading, Tag } from "./ui";
 
 type Project = (typeof projects)[number];
 
@@ -41,30 +41,24 @@ function StatisticalPreview() {
   );
 }
 
-function seededPaths(count: number, steps: number, width: number) {
-  let seed = 7;
-  const rand = () => {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647 - 0.5;
-  };
-  return Array.from({ length: count }, () => {
-    let y = 55;
-    const points = [`10,${y}`];
-    for (let s = 1; s <= steps; s++) {
-      y = Math.min(100, Math.max(10, y + rand() * 16));
-      points.push(`${10 + (s * width) / steps},${y.toFixed(1)}`);
-    }
-    return points.join(" ");
-  });
+function smilePoints(width: number, zeroY: number, depth: number) {
+  const left = 10;
+  const right = width - 10;
+  const mid = (left + right) / 2;
+  const half = (right - left) / 2;
+  return Array.from({ length: 41 }, (_, i) => {
+    const x = left + (i * (right - left)) / 40;
+    const shift = (x - mid) / half;
+    return `${x.toFixed(1)},${(zeroY - depth * shift * shift).toFixed(1)}`;
+  }).join(" ");
 }
 
-const cardPaths = seededPaths(14, 20, 200);
-const featuredPaths = seededPaths(36, 40, 380);
-
-function SimulationPreview({ featured = false }: { featured?: boolean }) {
+function ImmunizationPreview({ featured = false }: { featured?: boolean }) {
   const width = featured ? 400 : 220;
   const end = width - 10;
-  const paths = featured ? featuredPaths : cardPaths;
+  const mid = width / 2;
+  const zeroY = 92;
+  const points = smilePoints(width, zeroY, 78);
   const vector = featured ? ("non-scaling-stroke" as const) : undefined;
   return (
     <svg
@@ -73,26 +67,13 @@ function SimulationPreview({ featured = false }: { featured?: boolean }) {
       className="h-full w-full"
       aria-hidden="true"
     >
-      {featured &&
-        [30, 55, 80].map((y) => (
-          <line key={y} x1="10" x2={end} y1={y} y2={y} className="stroke-slate-200" strokeDasharray="3 3" vectorEffect={vector} />
-        ))}
-      <path d={`M10 55 L${end} 12 L${end} 98 Z`} className="fill-blue-600/5" />
-      {paths.map((points, i) => (
-        <polyline
-          key={i}
-          points={points}
-          fill="none"
-          strokeWidth="1"
-          vectorEffect={vector}
-          className="stroke-blue-600/25 transition-colors duration-300 group-hover:stroke-blue-600/40"
-        />
+      {[24, 47, 70].map((y) => (
+        <line key={y} x1="10" x2={end} y1={y} y2={y} className="stroke-slate-200" strokeDasharray="3 3" vectorEffect={vector} />
       ))}
-      <line x1="10" x2={end} y1="55" y2="55" className="stroke-blue-600" strokeWidth="2" vectorEffect={vector} />
-      <line x1="10" x2={end} y1="40" y2="40" className="stroke-emerald-500" strokeWidth="1.5" strokeDasharray="4 3" vectorEffect={vector} />
-      {featured && (
-        <line x1="10" x2={end} y1="88" y2="88" className="stroke-red-500/70" strokeWidth="1.5" strokeDasharray="2 3" vectorEffect={vector} />
-      )}
+      <polygon points={`10,${zeroY} ${points} ${end},${zeroY}`} className="fill-blue-600/10 transition-colors duration-300 group-hover:fill-blue-600/15" />
+      <line x1={mid} x2={mid} y1="8" y2={zeroY} className="stroke-slate-400" strokeWidth="1" strokeDasharray="2 3" vectorEffect={vector} />
+      <line x1="10" x2={end} y1={zeroY} y2={zeroY} className="stroke-emerald-500" strokeWidth="1.5" strokeDasharray="4 3" vectorEffect={vector} />
+      <polyline points={points} fill="none" className="stroke-blue-600" strokeWidth="2" vectorEffect={vector} />
       <line x1="10" x2="10" y1="8" y2="102" className="stroke-slate-300" vectorEffect={vector} />
       <line x1="10" x2={end} y1="102" y2="102" className="stroke-slate-300" vectorEffect={vector} />
     </svg>
@@ -114,24 +95,24 @@ function FeaturedProject({ project }: { project: Project }) {
 
           <div className="flex min-h-52 flex-1 flex-col rounded-2xl border border-slate-200 bg-white p-4">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-xs font-semibold text-slate-700">Surplus under rate shocks</p>
-              <p className="font-mono text-[11px] text-slate-400">n = 2,500</p>
+              <p className="text-xs font-semibold text-slate-700">Redington surplus vs. rate shift</p>
+              <p className="font-mono text-[11px] text-slate-400">2-bond portfolio</p>
             </div>
             <div className="min-h-0 flex-1">
-              <SimulationPreview featured />
+              <ImmunizationPreview featured />
             </div>
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
               <li className="inline-flex items-center gap-1.5">
                 <span className="h-0.5 w-4 bg-blue-600" />
-                Mean path
+                Surplus (A − L)
               </li>
               <li className="inline-flex items-center gap-1.5">
                 <span className="h-0 w-4 border-t-2 border-dashed border-emerald-500" />
-                Immunized surplus
+                Zero surplus
               </li>
               <li className="inline-flex items-center gap-1.5">
-                <span className="h-0 w-4 border-t-2 border-dotted border-red-500" />
-                95% VaR
+                <span className="h-0 w-4 border-t-2 border-dotted border-slate-400" />
+                Current yield
               </li>
             </ul>
           </div>
@@ -154,7 +135,26 @@ function FeaturedProject({ project }: { project: Project }) {
             {project.category}
           </div>
           <h3 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">{project.title}</h3>
-          <p className="mt-4 flex-1 text-base leading-relaxed text-slate-600">{project.description}</p>
+          {project.subtitle && (
+            <p className="mt-2 text-sm font-medium text-slate-500">{project.subtitle}</p>
+          )}
+          <p className="mt-4 text-base leading-relaxed text-slate-600">{project.description}</p>
+
+          {project.modules && (
+            <ol className="mt-6 flex-1 space-y-4">
+              {project.modules.map((m, i) => (
+                <li key={m.title} className="flex gap-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-blue-700">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900">{m.title}</p>
+                    <p className="mt-0.5 text-sm leading-relaxed text-slate-600">{m.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
 
           <div className="mt-6 flex flex-wrap gap-2">
             {project.tags.map((tag) => (
@@ -162,16 +162,31 @@ function FeaturedProject({ project }: { project: Project }) {
             ))}
           </div>
 
-          {project.link && (
-            <a
-              href={project.link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-sm shadow-blue-600/20 transition-colors hover:bg-blue-700"
-            >
-              {project.link.label}
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
+          {(project.link || project.repo) && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {project.link && (
+                <a
+                  href={project.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-sm shadow-blue-600/20 transition-colors hover:bg-blue-700"
+                >
+                  {project.link.label}
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              )}
+              {project.repo && (
+                <a
+                  href={project.repo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-900"
+                >
+                  <GithubIcon className="h-4 w-4" />
+                  {project.repo.label}
+                </a>
+              )}
+            </div>
           )}
         </div>
       </div>
@@ -183,7 +198,7 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_12px_40px_rgb(15,23,42,0.08)]">
       <div className="h-44 border-b border-slate-100 bg-slate-50 p-5">
-        {project.preview === "simulation" ? <SimulationPreview /> : <StatisticalPreview />}
+        {project.preview === "immunization" ? <ImmunizationPreview /> : <StatisticalPreview />}
       </div>
 
       <div className="flex flex-1 flex-col p-6">

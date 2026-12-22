@@ -1,7 +1,7 @@
 export const profile = {
   name: "Hadi Mourad",
-  title: "Actuarial Science Student · CIA UAP Candidate",
-  bio: "Honours Specialization in Actuarial Science student at Western University with a 3.7 GPA and the Western Scholarship of Distinction. I'm pursuing the Canadian Institute of Actuaries (CIA) University Accreditation Program path, taking ACIA Module 1 from November 2026 to April 2027 on the way to FCIA, and I'm most interested in pricing, valuation, and enterprise risk management.",
+  title: "Actuarial Science Student · SOA (ASA) Track",
+  bio: "Honours Specialization in Actuarial Science student at Western University with a 3.7 GPA and the Western Scholarship of Distinction. I'm pursuing the Society of Actuaries (SOA) ASA track, sitting Exam FM in February 2027 and targeting Exam P in summer 2027, and I'm most interested in pricing, valuation, and enterprise risk management.",
   target:
     "Seeking an Actuarial Student co-op/internship — available May 2027 for 4 to 16 months. Currently London-based, but fully open to relocation (including Toronto/GTA and Ottawa) for on-site or hybrid roles.",
   location: "London, ON (Open to Relocation)",
@@ -13,8 +13,8 @@ export const profile = {
 
 export const highlights = [
   { value: "3.7", label: "Cumulative GPA" },
-  { value: "Distinction", label: "Western Scholarship" },
-  { value: "Nov 2026 – Apr 2027", label: "ACIA Module 1 (CIA UAP)" },
+  { value: "Feb 2027", label: "SOA Exam FM (sitting)" },
+  { value: "Summer 2027", label: "SOA Exam P (target)" },
   { value: "May 2027", label: "Co-op availability" },
 ];
 
@@ -24,7 +24,7 @@ export const navLinks = [
   { label: "Leadership", href: "#leadership" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Accreditations", href: "#accreditations" },
+  { label: "SOA Exams", href: "#accreditations" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
@@ -104,40 +104,58 @@ export type ProjectType = "statistical";
 
 export const projects: {
   title: string;
+  subtitle?: string;
   type: ProjectType;
-  preview: "simulation" | "distribution";
+  preview: "immunization" | "distribution";
   category: string;
   description: string;
+  modules?: { title: string; description: string }[];
   tags: string[];
   link?: { href: string; label: string };
+  repo?: { href: string; label: string };
   featured?: boolean;
   metrics?: { value: string; label: string }[];
 }[] = [
   {
-    title: "Stochastic ALM & Portfolio Immunization Dashboard",
+    title: "Fixed-Income & Immunization Toolkit",
+    subtitle: "Closed-Form SOA Exam FM Analytics & Portfolio Immunization Web App",
     type: "statistical",
-    preview: "simulation",
-    category: "Statistical / Actuarial",
+    preview: "immunization",
+    category: "Fixed Income · SOA Exam FM",
     description:
-      "Built an interactive web application to perform Redington immunization of a guaranteed-annuity liability ($13.5M PV) against a 3-bond universe. The tool leverages an SLSQP optimizer to minimize cash-flow tracking error while strictly satisfying duration-matching and convexity constraints. To stress-test the immunized surplus, the dashboard runs 2,500 Monte Carlo simulations using Gaussian shift and Vasicek interest-rate models, calculating risk metrics including 95% VaR and TVaR. Integrates financial mathematics, optimization, corporate finance, and statistics into a single comprehensive view.",
-    tags: [
-      "Python",
-      "Streamlit",
-      "Financial Mathematics",
-      "Optimization (SLSQP)",
-      "Monte Carlo",
-      "Asset-Liability Management (ALM)",
+      "An interactive, institutional-grade fixed-income analytics web app aligned with the SOA Exam FM syllabus. Built with a decoupled pure-Python calculation engine (engine.py) and Streamlit/Plotly frontend, it models loan amortization and refinancing, callable bond valuation, and 2-bond Redington portfolio immunization—backed by 15 automated pytest unit tests verified to the cent against a TI BA II Plus.",
+    modules: [
+      {
+        title: "Loan Amortization & Refinancing",
+        description:
+          "Level payments, full amortization schedules, prospective vs. retrospective balance verification, and refinancing break-even analysis after closing costs.",
+      },
+      {
+        title: "Bond Pricing & Book Value Schedule",
+        description:
+          "Standard and callable bond pricing (worst-case call date rule), premium/discount book-value schedules, and interactive Price vs. Yield curves.",
+      },
+      {
+        title: "Duration, Convexity & Redington Immunization",
+        description:
+          "Macaulay/Modified duration and convexity, 1st- and 2nd-order rate-shock approximations vs. exact prices, 2×2 linear system solver for 2-bond Redington immunization, and the positive surplus \"smile\" curve.",
+      },
     ],
+    tags: ["Python", "Streamlit", "Plotly", "Pandas", "NumPy", "Pytest"],
     link: {
-      href: "https://actuarial-alm-dashboard-6co58eeep2i8nesyeteubv.streamlit.app/",
-      label: "Open live dashboard",
+      href: "https://hadimourad-fixed-income.streamlit.app/",
+      label: "Open live demo",
+    },
+    repo: {
+      href: "https://github.com/Hmourad25/fixed-income-immunization-toolkit",
+      label: "View on GitHub",
     },
     featured: true,
     metrics: [
-      { value: "$13.5M", label: "Liability PV" },
-      { value: "3", label: "Bond universe" },
-      { value: "2,500", label: "Monte Carlo paths" },
-      { value: "95%", label: "VaR & TVaR" },
+      { value: "3", label: "Core modules" },
+      { value: "15", label: "Passing pytest tests" },
+      { value: "100%", label: "Closed-form FM math" },
+      { value: "BA II Plus", label: "Verified" },
     ],
   },
   {
@@ -156,8 +174,9 @@ export const skillGroups = [
     title: "Languages & Software",
     icon: "code",
     skills: [
+      "Python (Pandas, NumPy, Plotly, Pytest)",
+      "Streamlit",
       "Microsoft Excel (data analysis, financial modelling, reconciliation)",
-      "Python (object-oriented & statistical programming)",
       "R / RStudio (Enrolled for Winter 2027 via Statistical Programming course)",
       "Canva, GIMP",
     ],
@@ -188,9 +207,9 @@ export const skillGroups = [
     title: "Risk & Quantitative Methods",
     icon: "activity",
     skills: [
-      "Asset-Liability Management (ALM) & Redington Immunization",
-      "Monte Carlo Simulation & Stochastic Modelling",
-      "Sensitivity Analysis & Scenario Testing (VaR / TVaR)",
+      "Fixed-Income & Immunization Modeling",
+      "Duration, Convexity & Redington Immunization",
+      "Loan Amortization & Bond Valuation",
       "Cash Flow Reconciliation & Auditing",
     ],
   },
@@ -198,7 +217,7 @@ export const skillGroups = [
 
 export const spokenLanguages = "Fluent in both English and Arabic";
 
-export type RoadmapStatus = "in-progress" | "upcoming" | "planned" | "goal";
+export type RoadmapStatus = "in-progress" | "coursework" | "planned" | "goal";
 
 export const roadmap: {
   title: string;
@@ -207,52 +226,31 @@ export const roadmap: {
   description: string;
 }[] = [
   {
-    title: "Honours Specialization in Actuarial Science",
-    period: "2025 – 2029",
+    title: "Exam FM — Financial Mathematics",
+    period: "Feb 4–15, 2027",
     status: "in-progress",
     description:
-      "Completing the accredited Honours Specialization in Actuarial Science at Western University through the CIA University Accreditation Program (UAP) pathway.",
+      "Interest theory, annuities, loan amortization, bond valuation, duration, convexity, and immunization — the same closed-form math behind my Fixed-Income & Immunization Toolkit.",
   },
   {
-    title: "ACIA Module 1",
-    period: "Nov 2026 – Apr 2027",
-    status: "upcoming",
-    description:
-      "First module on the Associate of the Canadian Institute of Actuaries (ACIA) pathway, completed alongside full-time studies.",
-  },
-  {
-    title: "ACIA Module 2",
-    period: "2027 – 2028 (Third Year)",
+    title: "Exam P — Probability",
+    period: "Summer 2027",
     status: "planned",
     description:
-      "Applying theoretical knowledge to practical scenarios through graded assignments, predictive analytics, and a comprehensive case study during my third year at Western University.",
+      "Univariate and multivariate probability, distributions, and risk-management applications that underpin pricing and reserving work.",
   },
   {
-    title: "ACIA Capstone Exam",
-    period: "2029 (Post-Graduation)",
-    status: "planned",
+    title: "VEE Credits",
+    period: "Western coursework",
+    status: "coursework",
     description:
-      "A comprehensive two-day, open-book examination assessing the integration of actuarial concepts and communication skills across common and specialized tracks, utilizing Microsoft Excel and RStudio.",
+      "Validation by Educational Experience (VEE) credits in Mathematical Statistics, Economics, and Accounting & Finance, earned through approved Western University courses.",
   },
   {
-    title: "CIA Professionalism Workshop",
-    period: "2029",
-    status: "planned",
-    description:
-      "Final prerequisite workshop focusing on business ethics, professional standards of practice, and the legal environment for actuaries in Canada.",
-  },
-  {
-    title: "Associate of the CIA (ACIA)",
-    period: "2029",
-    status: "planned",
-    description:
-      "Attaining the ACIA designation upon the successful completion of Western's UAP-accredited degree, ACIA Modules 1 and 2, the Capstone Exam, and the Professionalism Workshop.",
-  },
-  {
-    title: "Fellow of the CIA (FCIA)",
-    period: "Long-term goal",
+    title: "Associate of the Society of Actuaries (ASA)",
+    period: "Target designation",
     status: "goal",
     description:
-      "Fellowship-level specialization in pricing, valuation, and enterprise risk management, culminating in the completion of FCIA modules, fellowship examinations, and practical experience.",
+      "Completing the remaining SOA preliminary exams, the Fundamentals of Actuarial Practice (FAP) course, and the Associateship Professionalism Course (APC) to earn the ASA designation.",
   },
 ];

@@ -1,4 +1,4 @@
-import { Award, CalendarClock, CircleDot, Flag, GraduationCap } from "lucide-react";
+import { Award, CircleDot, Flag, GraduationCap, PencilLine } from "lucide-react";
 import { roadmap, type RoadmapStatus } from "@/lib/data";
 import { Container, SectionHeading } from "./ui";
 
@@ -10,13 +10,13 @@ const statusStyles: Record<
     label: "In progress",
     badge: "border-emerald-200 bg-emerald-50 text-emerald-700",
     dot: "bg-blue-600 text-white ring-blue-100",
-    icon: GraduationCap,
+    icon: PencilLine,
   },
-  upcoming: {
-    label: "Enrolled",
+  coursework: {
+    label: "Via coursework",
     badge: "border-blue-200 bg-blue-50 text-blue-700",
-    dot: "bg-blue-600 text-white ring-blue-100",
-    icon: CalendarClock,
+    dot: "bg-white text-blue-600 ring-blue-50 border border-blue-300",
+    icon: GraduationCap,
   },
   planned: {
     label: "Planned",
@@ -37,9 +37,9 @@ export default function Accreditations() {
     <section id="accreditations" className="border-t border-slate-200 bg-white py-24 sm:py-32">
       <Container>
         <SectionHeading
-          eyebrow="Professional Accreditations & Roadmap"
-          title="My path to FCIA"
-          description="My plan through the Canadian Institute of Actuaries (CIA) Pathway 1, building on Western's UAP-accredited degree toward Associateship and Fellowship."
+          eyebrow="SOA (ASA) Exam Roadmap"
+          title="My path to ASA"
+          description="My plan through the Society of Actuaries (SOA) Associateship pathway, starting with Exam FM in February 2027."
         />
 
         <ol className="relative">

@@ -15,7 +15,7 @@ const COMMANDS: Record<string, string> = {
   leadership: "Leadership & involvement",
   projects: "Projects & coursework",
   skills: "Technical skills",
-  roadmap: "Accreditations & path to FCIA",
+  roadmap: "SOA (ASA) exam roadmap",
   contact: "How to reach me",
   resume: "Open my resume",
   ls: "List files",
@@ -149,6 +149,11 @@ export default function TerminalView() {
                 {p.link.label} ↗
               </a>
             )}
+            {p.repo && (
+              <a className="mt-1 ml-4 inline-block text-blue-400 underline" href={p.repo.href} target="_blank" rel="noopener noreferrer">
+                {p.repo.label} ↗
+              </a>
+            )}
           </div>
         ));
       case "skills":
@@ -174,8 +179,8 @@ export default function TerminalView() {
       case "roadmap":
         return roadmap.map((step) => (
           <p key={step.title}>
-            <span className={step.status === "in-progress" || step.status === "upcoming" ? "text-emerald-400" : "text-slate-500"}>
-              [{step.status === "in-progress" || step.status === "upcoming" ? "x" : " "}]
+            <span className={step.status === "in-progress" || step.status === "coursework" ? "text-emerald-400" : "text-slate-500"}>
+              [{step.status === "in-progress" || step.status === "coursework" ? "~" : " "}]
             </span>{" "}
             <span className="text-blue-400">{step.title}</span> <Muted>— {step.period}</Muted>
           </p>
