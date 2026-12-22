@@ -20,21 +20,31 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={`max-w-2xl ${className}`}>
+    <div className={`reveal max-w-2xl ${className}`}>
       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
         {eyebrow}
       </p>
-      <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+      <h2 className="text-3xl font-semibold tracking-[-0.03em] text-balance text-slate-950 sm:text-4xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-slate-600">
+        <p className="mt-4 text-base leading-relaxed text-pretty text-slate-600">
           {description}
         </p>
       )}
     </div>
   );
 }
+
+export const primaryButton =
+  "group/btn inline-flex items-center rounded-full bg-gradient-to-b from-blue-500 to-blue-600 font-medium text-white shadow-button transition-all duration-200 hover:-translate-y-px hover:from-blue-500 hover:to-blue-700 hover:shadow-button-hover active:translate-y-0";
+
+export const buttonIconShift = "transition-transform duration-200 group-hover/btn:translate-x-0.5";
+
+export const card =
+  "rounded-2xl border bg-white shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover";
+
+export const cardBorder = "border-slate-200/80 hover:border-blue-200";
 
 export function Container({
   children,

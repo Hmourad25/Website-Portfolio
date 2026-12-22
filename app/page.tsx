@@ -8,10 +8,14 @@ import Accreditations from "@/components/Accreditations";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { ViewModeProvider } from "@/components/ViewMode";
+import RevealObserver from "@/components/RevealObserver";
+import ScrollProgress from "@/components/ScrollProgress";
 
 export default function Home() {
   return (
     <ViewModeProvider>
+      <ScrollProgress />
+      <RevealObserver />
       <Navbar />
       <main>
         <Hero />

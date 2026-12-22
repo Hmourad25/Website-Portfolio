@@ -5,6 +5,7 @@ import Image from "next/image";
 import { FileText, Menu, SquareTerminal, X } from "lucide-react";
 import { navLinks, profile } from "@/lib/data";
 import { useViewMode } from "./ViewMode";
+import { buttonIconShift, primaryButton } from "./ui";
 import monogram from "@/public/hm-monogram.png";
 
 function scrollToSection(event: React.MouseEvent<HTMLAnchorElement>, href: string) {
@@ -62,10 +63,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled || open
-          ? "border-b border-slate-200/80 bg-slate-50/80 backdrop-blur-md"
-          : "border-b border-transparent bg-slate-50"
+      className={`sticky top-0 z-50 w-full border-b border-slate-200/70 bg-white/80 backdrop-blur-md backdrop-saturate-150 transition-shadow duration-300 ${
+        scrolled || open ? "shadow-[0_1px_12px_-4px_rgb(15_23_42/0.08)]" : ""
       }`}
     >
       <nav
@@ -119,9 +118,9 @@ export default function Navbar() {
               href={profile.resumePage}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              className={`${primaryButton} gap-1.5 px-4 py-2 text-sm`}
             >
-              <FileText className="h-4 w-4" />
+              <FileText className={`h-4 w-4 ${buttonIconShift}`} />
               Resume
             </a>
           </li>
@@ -140,7 +139,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] border-t border-slate-200 bg-slate-50 lg:hidden">
+        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] border-t border-slate-200/70 bg-white/95 lg:hidden">
           <ul className="flex flex-col gap-1 px-6 py-6">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -149,7 +148,7 @@ export default function Navbar() {
                   onClick={(e) => handleClick(e, link.href)}
                   className={`block rounded-lg px-3 py-3 text-lg ${
                     active === link.href
-                      ? "bg-white font-medium text-blue-600 shadow-sm"
+                      ? "bg-blue-50/70 font-medium text-blue-600"
                       : "text-slate-600"
                   }`}
                 >
@@ -173,7 +172,7 @@ export default function Navbar() {
                 href={profile.resumePage}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-full bg-blue-600 px-4 py-3 text-base font-medium text-white"
+                className={`${primaryButton} justify-center gap-2 px-4 py-3 text-base`}
               >
                 <FileText className="h-4 w-4" />
                 Resume

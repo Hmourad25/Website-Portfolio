@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CheckCircle2, Clock, Mail, MapPin, Send } from "lucide-react";
 import { profile } from "@/lib/data";
-import { Container, LinkedinIcon } from "./ui";
+import { buttonIconShift, Container, LinkedinIcon, primaryButton } from "./ui";
 
 type Status = "idle" | "sending" | "sent";
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
@@ -54,14 +54,14 @@ export default function Contact() {
     errors[field] ? "border-red-400" : "border-slate-200";
 
   return (
-    <section id="contact" className="border-t border-slate-200 py-24 sm:py-32">
+    <section id="contact" className="border-t border-slate-200/60 bg-slate-50/70 py-24 sm:py-32">
       <Container>
-        <div className="grid gap-16 md:grid-cols-[1fr_1.3fr]">
+        <div className="reveal grid gap-16 md:grid-cols-[1fr_1.3fr]">
           <div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
               Contact
             </p>
-            <h2 className="text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
+            <h2 className="text-4xl font-semibold tracking-[-0.03em] text-slate-950 sm:text-5xl">
               Get in touch
             </h2>
             <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -101,7 +101,7 @@ export default function Contact() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8"
+            className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card sm:p-8"
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
@@ -174,10 +174,10 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className={`${primaryButton} justify-center gap-2 px-6 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60`}
               >
                 {status === "sending" ? "Sending…" : "Send message"}
-                <Send className="h-4 w-4" />
+                <Send className={`h-4 w-4 ${buttonIconShift}`} />
               </button>
             </div>
 

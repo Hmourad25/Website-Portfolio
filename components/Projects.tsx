@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, BarChart3, Plus, Sparkles } from "lucide-react";
 import { projects } from "@/lib/data";
-import { Container, GithubIcon, SectionHeading, Tag } from "./ui";
+import { Container, GithubIcon, primaryButton, SectionHeading, Tag } from "./ui";
 
 type Project = (typeof projects)[number];
 
@@ -144,7 +144,7 @@ function FeaturedProject({ project }: { project: Project }) {
               {project.metrics.map((m) => (
                 <div key={m.label} className="flex flex-col justify-between gap-2 bg-white px-3 py-3">
                   <dt className="text-[11px] font-medium uppercase leading-snug tracking-wider text-slate-500">{m.label}</dt>
-                  <dd className="whitespace-nowrap text-lg font-semibold tracking-tight text-slate-900">{m.value}</dd>
+                  <dd className="font-mono text-base font-semibold tracking-tight whitespace-nowrap tabular-nums text-slate-950">{m.value}</dd>
                 </div>
               ))}
             </dl>
@@ -156,7 +156,7 @@ function FeaturedProject({ project }: { project: Project }) {
             <BarChart3 className="h-3.5 w-3.5" />
             {project.category}
           </div>
-          <h3 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">{project.title}</h3>
+          <h3 className="text-2xl font-semibold tracking-[-0.03em] text-slate-950 sm:text-3xl">{project.title}</h3>
           {project.subtitle && (
             <p className="mt-2 text-sm font-medium text-slate-500">{project.subtitle}</p>
           )}
@@ -191,10 +191,10 @@ function FeaturedProject({ project }: { project: Project }) {
                   href={project.link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-sm shadow-blue-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/25"
+                  className={`${primaryButton} gap-2 px-6 py-3 text-sm`}
                 >
                   {project.link.label}
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
                 </a>
               )}
               {project.repo && (
@@ -256,7 +256,7 @@ export default function Projects() {
   const rest = projects.filter((p) => !p.featured);
 
   return (
-    <section id="projects" className="border-t border-slate-200 bg-white py-24 sm:py-32">
+    <section id="projects" className="border-t border-slate-200/60 bg-white py-24 sm:py-32">
       <Container>
         <SectionHeading
           eyebrow="Projects & Coursework"
@@ -265,10 +265,12 @@ export default function Projects() {
         />
 
         {featured.map((project) => (
-          <FeaturedProject key={project.title} project={project} />
+          <div key={project.title} className="reveal" style={{ "--reveal-delay": "80ms" } as React.CSSProperties}>
+            <FeaturedProject project={project} />
+          </div>
         ))}
 
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="reveal grid gap-6 sm:grid-cols-2">
           {rest.map((project) => (
             <ProjectCard key={project.title} project={project} />
           ))}

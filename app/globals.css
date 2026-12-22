@@ -3,6 +3,14 @@
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.03);
+  --shadow-card-hover: 0 2px 4px rgb(15 23 42 / 0.04), 0 10px 24px -6px rgb(15 23 42 / 0.1),
+    0 18px 40px -14px rgb(37 99 235 / 0.16);
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(29 78 216 / 0.3),
+    0 4px 12px -2px rgb(37 99 235 / 0.35);
+  --shadow-button-hover: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 2px 4px rgb(29 78 216 / 0.3),
+    0 10px 20px -4px rgb(37 99 235 / 0.4);
 }
 
 html {
@@ -17,6 +25,7 @@ html {
 
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
+  font-feature-settings: "cv11", "ss01";
 }
 
 ::selection {
@@ -26,4 +35,21 @@ body {
 /* Offset anchored sections so the sticky nav doesn't cover headings. */
 section[id] {
   scroll-margin-top: 5rem;
+}
+
+/* Gated on scripting so content never stays hidden if JS fails to load. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition:
+      opacity 400ms ease-out,
+      transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
 }
