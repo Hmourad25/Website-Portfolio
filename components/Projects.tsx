@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight, BarChart3, Plus, Sparkles } from "lucide-react";
 import { projects, type ProjectType } from "@/lib/data";
@@ -53,30 +54,71 @@ function smilePoints(width: number, zeroY: number, depth: number) {
   }).join(" ");
 }
 
-function ImmunizationPreview({ featured = false }: { featured?: boolean }) {
-  const width = featured ? 400 : 220;
+function ImmunizationPreview() {
+  const width = 220;
   const end = width - 10;
   const mid = width / 2;
   const zeroY = 92;
   const points = smilePoints(width, zeroY, 78);
-  const vector = featured ? ("non-scaling-stroke" as const) : undefined;
   return (
-    <svg
-      viewBox={`0 0 ${width} 110`}
-      preserveAspectRatio={featured ? "none" : undefined}
-      className="h-full w-full"
-      aria-hidden="true"
-    >
+    <svg viewBox={`0 0 ${width} 110`} className="h-full w-full" aria-hidden="true">
       {[24, 47, 70].map((y) => (
-        <line key={y} x1="10" x2={end} y1={y} y2={y} className="stroke-slate-200" strokeDasharray="3 3" vectorEffect={vector} />
+        <line key={y} x1="10" x2={end} y1={y} y2={y} className="stroke-slate-200" strokeDasharray="3 3" />
       ))}
       <polygon points={`10,${zeroY} ${points} ${end},${zeroY}`} className="fill-blue-600/10 transition-colors duration-300 group-hover:fill-blue-600/15" />
-      <line x1={mid} x2={mid} y1="8" y2={zeroY} className="stroke-slate-400" strokeWidth="1" strokeDasharray="2 3" vectorEffect={vector} />
-      <line x1="10" x2={end} y1={zeroY} y2={zeroY} className="stroke-emerald-500" strokeWidth="1.5" strokeDasharray="4 3" vectorEffect={vector} />
-      <polyline points={points} fill="none" className="stroke-blue-600" strokeWidth="2" vectorEffect={vector} />
-      <line x1="10" x2="10" y1="8" y2="102" className="stroke-slate-300" vectorEffect={vector} />
-      <line x1="10" x2={end} y1="102" y2="102" className="stroke-slate-300" vectorEffect={vector} />
+      <line x1={mid} x2={mid} y1="8" y2={zeroY} className="stroke-slate-400" strokeWidth="1" strokeDasharray="2 3" />
+      <line x1="10" x2={end} y1={zeroY} y2={zeroY} className="stroke-emerald-500" strokeWidth="1.5" strokeDasharray="4 3" />
+      <polyline points={points} fill="none" className="stroke-blue-600" strokeWidth="2" />
+      <line x1="10" x2="10" y1="8" y2="102" className="stroke-slate-300" />
+      <line x1="10" x2={end} y1="102" y2="102" className="stroke-slate-300" />
     </svg>
+  );
+}
+
+function BrowserPreview({ project }: { project: Project }) {
+  const shot = project.screenshot!;
+  const frame = (
+    <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-[radial-gradient(ellipse_at_center,rgb(37_99_235/0.22),transparent_70%)] blur-2xl transition-opacity duration-300 group-hover/preview:opacity-100 sm:-inset-6 lg:opacity-80"
+      />
+      <div className="relative flex flex-1 flex-col overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_2px_rgb(15_23_42/0.06),0_8px_24px_-6px_rgb(15_23_42/0.12),0_24px_56px_-12px_rgb(37_99_235/0.22)] transition-all duration-300 ease-out group-hover/preview:-translate-y-1 group-hover/preview:shadow-[0_2px_4px_rgb(15_23_42/0.06),0_14px_32px_-6px_rgb(15_23_42/0.16),0_32px_72px_-12px_rgb(37_99_235/0.3)]">
+        <div className="grid grid-cols-[3.25rem_1fr_3.25rem] items-center gap-2 border-b border-[#E2E8F0] bg-slate-50/90 px-3 py-2">
+          <div className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
+          </div>
+          <span className="justify-self-center truncate rounded-md border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-[10px] text-slate-500 sm:px-3 sm:text-[11px]">
+            {shot.urlLabel}
+          </span>
+        </div>
+        <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 lg:aspect-auto lg:min-h-80 lg:flex-1">
+          <Image
+            src={shot.src}
+            alt={shot.alt}
+            fill
+            sizes="(min-width: 1024px) 440px, (min-width: 640px) 80vw, 100vw"
+            className="object-cover object-top transition-transform duration-300 ease-out group-hover/preview:scale-[1.015]"
+          />
+        </div>
+      </div>
+    </>
+  );
+
+  return project.link ? (
+    <a
+      href={project.link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open the ${project.title} live demo in a new tab`}
+      className="group/preview relative flex flex-1 flex-col rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+    >
+      {frame}
+    </a>
+  ) : (
+    <div className="group/preview relative flex flex-1 flex-col">{frame}</div>
   );
 }
 
@@ -90,39 +132,27 @@ function FeaturedProject({ project }: { project: Project }) {
               <Sparkles className="h-3.5 w-3.5" />
               Featured project
             </span>
-            <span className="text-xs font-medium uppercase tracking-widest text-slate-400">Live app</span>
+            <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-slate-500">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              Live app
+            </span>
           </div>
 
-          <div className="flex min-h-52 flex-1 flex-col rounded-2xl border border-slate-200 bg-white p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <p className="text-xs font-semibold text-slate-700">Redington surplus vs. rate shift</p>
-              <p className="font-mono text-[11px] text-slate-400">2-bond portfolio</p>
+          {project.screenshot && (
+            <div className="flex flex-1 flex-col">
+              <BrowserPreview project={project} />
             </div>
-            <div className="min-h-0 flex-1">
-              <ImmunizationPreview featured />
-            </div>
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
-              <li className="inline-flex items-center gap-1.5">
-                <span className="h-0.5 w-4 bg-blue-600" />
-                Surplus (A − L)
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <span className="h-0 w-4 border-t-2 border-dashed border-emerald-500" />
-                Zero surplus
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <span className="h-0 w-4 border-t-2 border-dotted border-slate-400" />
-                Current yield
-              </li>
-            </ul>
-          </div>
+          )}
 
           {project.metrics && (
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-4">
               {project.metrics.map((m) => (
-                <div key={m.label} className="bg-white px-3 py-3">
-                  <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-500">{m.label}</dt>
-                  <dd className="mt-1 text-lg font-semibold tracking-tight text-slate-900">{m.value}</dd>
+                <div key={m.label} className="flex flex-col justify-between gap-2 bg-white px-3 py-3">
+                  <dt className="text-[11px] font-medium uppercase leading-snug tracking-wider text-slate-500">{m.label}</dt>
+                  <dd className="whitespace-nowrap text-lg font-semibold tracking-tight text-slate-900">{m.value}</dd>
                 </div>
               ))}
             </dl>
@@ -141,7 +171,7 @@ function FeaturedProject({ project }: { project: Project }) {
           <p className="mt-4 text-base leading-relaxed text-slate-600">{project.description}</p>
 
           {project.modules && (
-            <ol className="mt-6 flex-1 space-y-4">
+            <ol className="mt-6 flex-1 space-y-3.5">
               {project.modules.map((m, i) => (
                 <li key={m.title} className="flex gap-3">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-blue-700">
@@ -169,7 +199,7 @@ function FeaturedProject({ project }: { project: Project }) {
                   href={project.link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-sm shadow-blue-600/20 transition-colors hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-sm shadow-blue-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/25"
                 >
                   {project.link.label}
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -107,6 +107,7 @@ export const projects: {
   subtitle?: string;
   type: ProjectType;
   preview: "immunization" | "distribution";
+  screenshot?: { src: string; alt: string; urlLabel: string };
   category: string;
   description: string;
   modules?: { title: string; description: string }[];
@@ -121,24 +122,34 @@ export const projects: {
     subtitle: "Closed-Form SOA Exam FM Analytics & Portfolio Immunization Web App",
     type: "statistical",
     preview: "immunization",
+    screenshot: {
+      src: "/fixed-income-preview.png",
+      alt: "Fixed-Income & Immunization Toolkit live app showing the Loan Amortization & Refinancing module",
+      urlLabel: "fixed-income-toolkit · live",
+    },
     category: "Fixed Income · SOA Exam FM",
     description:
-      "An interactive, institutional-grade fixed-income analytics web app aligned with the SOA Exam FM syllabus. Built with a decoupled pure-Python calculation engine (engine.py) and Streamlit/Plotly frontend, it models loan amortization and refinancing, callable bond valuation, and 2-bond Redington portfolio immunization—backed by 15 automated pytest unit tests verified to the cent against a TI BA II Plus.",
+      "An institutional-grade fixed-income analytics web app aligned with the SOA Exam FM syllabus. A decoupled pure-Python engine powers 4 interactive Streamlit/Plotly modules with one-click Pass/Fail scenario demos—backed by 20 automated pytest unit tests verified to the cent against a TI BA II Plus.",
     modules: [
       {
         title: "Loan Amortization & Refinancing",
         description:
-          "Level payments, full amortization schedules, prospective vs. retrospective balance verification, and refinancing break-even analysis after closing costs.",
+          "Level payments, prospective vs. retrospective balance verification, and refinancing break-even analysis.",
       },
       {
         title: "Bond Pricing & Book Value Schedule",
         description:
-          "Standard and callable bond pricing (worst-case call date rule), premium/discount book-value schedules, and interactive Price vs. Yield curves.",
+          "Standard and callable bond pricing (worst-case call date rule), book-value schedules, and Price vs. Yield curves.",
       },
       {
         title: "Duration, Convexity & Redington Immunization",
         description:
-          "Macaulay/Modified duration and convexity, 1st- and 2nd-order rate-shock approximations vs. exact prices, 2×2 linear system solver for 2-bond Redington immunization, and the positive surplus \"smile\" curve.",
+          "1st/2nd-order rate-shock approximations, 2×2 Redington immunization solver, and Pass/Fail surplus curves.",
+      },
+      {
+        title: "Term Structure (Spot & Forward Rates)",
+        description:
+          "Spot-rate bootstrapping from par yields, implied 1-year forward curves, and spot-curve bond valuation.",
       },
     ],
     tags: ["Python", "Streamlit", "Plotly", "Pandas", "NumPy", "Pytest"],
@@ -152,8 +163,8 @@ export const projects: {
     },
     featured: true,
     metrics: [
-      { value: "3", label: "Core modules" },
-      { value: "15", label: "Passing pytest tests" },
+      { value: "4", label: "Core modules" },
+      { value: "20", label: "Passing pytest tests" },
       { value: "100%", label: "Closed-form FM math" },
       { value: "BA II Plus", label: "Verified" },
     ],
