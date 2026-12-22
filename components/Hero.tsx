@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Download, Languages, Mail, MapPin } from "lucide-react";
 import { highlights, profile, spokenLanguages } from "@/lib/data";
-import headshot from "@/public/headshot.jpg";
+import headshot from "@/public/headshot-new.jpg";
 import { Container, LinkedinIcon } from "./ui";
 
 export default function Hero() {
@@ -95,7 +95,7 @@ export default function Hero() {
                   priority
                   placeholder="blur"
                   sizes="(min-width: 1024px) 288px, (min-width: 768px) 256px, (min-width: 640px) 224px, 192px"
-                  className="object-cover object-top"
+                  className="object-cover object-[25%_top]"
                 />
               </div>
             </div>
