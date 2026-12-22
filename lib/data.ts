@@ -7,7 +7,7 @@ export const profile = {
   location: "London, ON (Open to Relocation)",
   email: "hadimourad1014@gmail.com",
   linkedin: "https://www.linkedin.com/in/hadi-mourad1014/",
-  resume: "/Hadi_Mourad_Resume_New.pdf",
+  resume: "/Hadi_Mourad_Resume.pdf",
   resumePage: "/resume",
 };
 
