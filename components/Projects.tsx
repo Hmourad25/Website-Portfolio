@@ -1,17 +1,9 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
 import { ArrowUpRight, BarChart3, Plus, Sparkles } from "lucide-react";
-import { projects, type ProjectType } from "@/lib/data";
+import { projects } from "@/lib/data";
 import { Container, GithubIcon, SectionHeading, Tag } from "./ui";
 
 type Project = (typeof projects)[number];
-
-const filters: { id: "all" | ProjectType; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "statistical", label: "Statistical" },
-];
 
 function StatisticalPreview() {
   const bars = [8, 18, 34, 56, 78, 92, 78, 56, 34, 18, 8];
@@ -260,46 +252,17 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 export default function Projects() {
-  const [filter, setFilter] = useState<"all" | ProjectType>("all");
-  const visible = projects.filter((p) => filter === "all" || p.type === filter);
-  const featured = visible.filter((p) => p.featured);
-  const rest = visible.filter((p) => !p.featured);
+  const featured = projects.filter((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
 
   return (
     <section id="projects" className="border-t border-slate-200 bg-white py-24 sm:py-32">
       <Container>
-        <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading
-            eyebrow="Projects & Coursework"
-            title="Selected work"
-            description="Actuarial modelling, financial mathematics, and quantitative study."
-            className="mb-0"
-          />
-          <div
-            role="tablist"
-            aria-label="Filter projects"
-            className="inline-flex shrink-0 self-start rounded-full border border-slate-200 bg-white p-1 sm:self-auto"
-          >
-            {filters.map((f) => {
-              const count = f.id === "all" ? projects.length : projects.filter((p) => p.type === f.id).length;
-              return (
-                <button
-                  key={f.id}
-                  role="tab"
-                  type="button"
-                  aria-selected={filter === f.id}
-                  onClick={() => setFilter(f.id)}
-                  className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-                    filter === f.id ? "bg-slate-900 text-white" : "text-slate-500 hover:text-slate-900"
-                  }`}
-                >
-                  {f.label}
-                  <span className="ml-1.5 text-xs text-slate-400">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <SectionHeading
+          eyebrow="Projects & Coursework"
+          title="Selected work"
+          description="Actuarial modelling, financial mathematics, and quantitative study."
+        />
 
         {featured.map((project) => (
           <FeaturedProject key={project.title} project={project} />

@@ -189,7 +189,6 @@ export const skillGroups = [
       "Streamlit",
       "Microsoft Excel (data analysis, financial modelling, reconciliation)",
       "R / RStudio (Enrolled for Winter 2027 via Statistical Programming course)",
-      "Canva, GIMP",
     ],
   },
   {
@@ -201,17 +200,6 @@ export const skillGroups = [
       "Financial Modelling",
       "Life Insurance Mathematics (in progress)",
       "Calculus, Linear Algebra, Microeconomics",
-    ],
-  },
-  {
-    title: "Industry Knowledge",
-    icon: "shield",
-    skills: [
-      "Life Insurance",
-      "Valuation",
-      "Pricing",
-      "Market Risk",
-      "Enterprise Risk Management",
     ],
   },
   {
