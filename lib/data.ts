@@ -30,10 +30,23 @@ export const navLinks = [
 
 export const experience = [
   {
+    role: "Financial Operations Intern",
+    company: "EK Tech Solutions Inc.",
+    location: "London, ON",
+    period: "May 2026 - Aug 2026",
+    bullets: [
+      "Reconciled daily credit card, online, and ACH transaction batches against bank settlement reports in Excel, flagging timing variances, delayed deposits, and duplicate entries for senior analyst resolution.",
+      "Audited monthly merchant statements against fee schedules—verifying percentage markups, processing fees, and monthly minimums—to ensure billing accuracy and support routine account inquiries.",
+      "Maintained weekly Excel trackers using formulas and Pivot Tables to monitor sales volume, decline rates, and chargeback trends across accounts, compiling transaction data for disputes.",
+      "Reviewed and organized new merchant onboarding packets (business details, void cheques, and compliance checklists) to verify completeness and accuracy prior to underwriting review.",
+    ],
+    tags: ["Transaction Reconciliation", "Statement Auditing", "Excel Pivot Tables", "Onboarding & Compliance"],
+  },
+  {
     role: "Customer Service & Operations",
     company: "Pistachios Quality Meat and Groceries",
     location: "London, ON",
-    period: "Jul 2025 – Sep 2026",
+    period: "Jul 2025 - Sep 2026",
     bullets: [
       "Processed high-volume cash transactions and tracked inventory, maintaining zero end-of-shift financial discrepancies through accurate reconciliation.",
       "Collaborated with staff and management to resolve customer inquiries and improve inventory processes during peak hours.",
@@ -56,7 +69,7 @@ export const experience = [
     role: "Assistant Manager",
     company: "Bekaa Steel · Hardware & Building Materials Supplier",
     location: "Lebanon",
-    period: "Feb 2023 – Mar 2025",
+    period: "Feb 2023 - Mar 2025",
     bullets: [
       "Reconciled daily cash flows and audited inventory datasets in Excel for a high-volume materials supplier, identifying and reducing stock discrepancies.",
       "Analyzed hourly utilization data for heavy machinery rentals (Bobcats, JCBs) to verify billing accuracy and support asset management.",
